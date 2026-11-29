@@ -115,25 +115,31 @@ public class incidente extends javax.swing.JInternalFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void BtnGuardarIncidenteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnGuardarIncidenteActionPerformed
-        // TODO add your handling code here:
         String titulo = txtTitulo.getText().trim();
-    String categoria = cmbCategoria.getSelectedItem().toString();
-    String descripcion = txtDescripcion.getText().trim();
+        String categoria = cmbCategoria.getSelectedItem().toString();
+        String descripcion = txtDescripcion.getText().trim();
 
-    if (titulo.isEmpty() || descripcion.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Llena el título y la descripción.");
-        return;
-    }
+        if (titulo.isEmpty() || descripcion.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Llena el título y la descripción.");
+            return;
+        }
 
-    Ver_Inci.verInci.incidentes.add(
-        "Título: " + titulo + "\n" +
-        "Categoría: " + categoria + "\n" +
-        "Descripción: " + descripcion
-    );
+        try {
+            modelo.IncidenteModelo inc = new modelo.IncidenteModelo(titulo, categoria, descripcion);
 
-    javax.swing.JOptionPane.showMessageDialog(this, "Incidente guardado.");
-    txtTitulo.setText("");
-    txtDescripcion.setText("");
+            // INSERT real en la tabla "incidentes" (ver IncidenteDAO)
+            if (new dao.IncidenteDAO().insertar(inc)) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Incidente #" + inc.getId() + " guardado.");
+                txtTitulo.setText("");
+                txtDescripcion.setText("");
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, "No se pudo guardar el incidente.");
+            }
+        } catch (java.sql.SQLException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Error de base de datos:\n" + ex.getMessage(),
+                    "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_BtnGuardarIncidenteActionPerformed
 
 

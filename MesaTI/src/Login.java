@@ -118,29 +118,31 @@
     }//GEN-LAST:event_txtUsuarioActionPerformed
 
     private void btnIngresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIngresarActionPerformed
-        String usuario = txtUsuario.getText();
-    String contrasenia = txtcontrasenia.getText();
+        String usuario = txtUsuario.getText().trim();
+        String contrasenia = new String(txtcontrasenia.getPassword());
 
-    if (usuario.isEmpty() || contrasenia.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Por favor, llene todos los campos.");
-    } else {
-        // SIMULACIÓN: Permite ingresar con el usuario "admin" y contraseña "1234"
-        // Tu compañero podrá reemplazar este bloque fácilmente con su conexión real
-        if (usuario.equals("admin") && contrasenia.equals("1234")) {
-            javax.swing.JOptionPane.showMessageDialog(this, "¡Bienvenido al sistema (Simulado)!");
-            
-            // Abrimos el menú que creaste
-            Menu ventanaMenu = new Menu(); 
-            ventanaMenu.setVisible(true);
-            
-            // Cerramos el Login
-            this.dispose(); 
-        } else {
-            javax.swing.JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos.\n(Prueba con admin y 1234)");
+        if (usuario.isEmpty() || contrasenia.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Por favor, llene todos los campos.");
+            return;
         }
-    }
 
+        try {
+            // Consulta real a la tabla "usuarios" (ver UsuarioDAO)
+            modelo.UsuarioModelo u = new dao.UsuarioDAO().autenticar(usuario, contrasenia);
 
+            if (u != null) {
+                javax.swing.JOptionPane.showMessageDialog(this, "¡Bienvenido, " + u.getNombre() + "!");
+                Menu ventanaMenu = new Menu();
+                ventanaMenu.setVisible(true);
+                this.dispose();
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos.");
+            }
+        } catch (java.sql.SQLException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Error de base de datos:\n" + ex.getMessage(),
+                    "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_btnIngresarActionPerformed
 
     private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirActionPerformed

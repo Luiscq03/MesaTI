@@ -13,10 +13,9 @@ public class verInci extends javax.swing.JInternalFrame {
     /**
      * Creates new form verInci
      */
-    public static java.util.ArrayList<String>incidentes = new java.util.ArrayList<>();
-    
     public verInci() {
         initComponents();
+        cargarIncidentes();
     }
 
     /**
@@ -77,16 +76,26 @@ public class verInci extends javax.swing.JInternalFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-        txtAreaIncidentes.setText("");
-    if (incidentes.isEmpty()) {
-        txtAreaIncidentes.setText("No hay incidentes guardados.");
-        return;
-    }
-    for (String inc : incidentes) {
-        txtAreaIncidentes.append(inc + "\n----------------------\n");
-    }
+        cargarIncidentes();
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    /** Lee los incidentes de la base de datos y los muestra en el área de texto. */
+    private void cargarIncidentes() {
+        txtAreaIncidentes.setText("");
+        try {
+            java.util.List<modelo.IncidenteModelo> lista = new dao.IncidenteDAO().listar();
+            if (lista.isEmpty()) {
+                txtAreaIncidentes.setText("No hay incidentes guardados.");
+                return;
+            }
+            for (modelo.IncidenteModelo inc : lista) {
+                txtAreaIncidentes.append(inc + "\n----------------------\n");
+            }
+            txtAreaIncidentes.setCaretPosition(0);
+        } catch (java.sql.SQLException ex) {
+            txtAreaIncidentes.setText("Error de base de datos:\n" + ex.getMessage());
+        }
+    }
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

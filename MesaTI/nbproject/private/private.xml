@@ -5,7 +5,9 @@
         <group>
             <file>file:/C:/Users/USUARIO/Documents/GitHub/MesaTI/MesaTI/src/Menu.java</file>
             <file>file:/C:/Users/USUARIO/Documents/GitHub/MesaTI/MesaTI/src/Login.java</file>
+            <file>file:/C:/Users/USUARIO/Documents/GitHub/MesaTI/MesaTI/src/dao/UsuarioDAO.java</file>
             <file>file:/C:/Users/USUARIO/Documents/GitHub/MesaTI/MesaTI/src/Incidente/incidente.java</file>
+            <file>file:/C:/Users/USUARIO/Documents/GitHub/MesaTI/MesaTI/src/dao/IncidenteDAO.java</file>
             <file>file:/C:/Users/USUARIO/Documents/GitHub/MesaTI/MesaTI/src/ConexionBD.java</file>
         </group>
     </open-files>

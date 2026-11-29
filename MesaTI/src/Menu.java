@@ -23,7 +23,77 @@ public class Menu extends javax.swing.JFrame {
      */
     public Menu() {
         initComponents();
+        setSize(940, 680);
+        setLocationRelativeTo(null);
+        configurarBotones();
+        actualizarContadores();
     }
+
+    // ===================== MESATI: botones, ventanas internas y contadores =====================
+
+    /** Conecta cada botón del menú con su ventana. */
+    private void configurarBotones() {
+        btnregistrar.addActionListener(e -> abrirVentana(incidente.class, incidente::new));
+        btnincidentes.addActionListener(e -> abrirVentana(verInci.class, verInci::new));
+        btnreportes.addActionListener(e -> abrirVentana(reporte.class, reporte::new));
+        btnusuarios.addActionListener(e -> abrirVentana(usuario.class, usuario::new));
+        btntecnico.addActionListener(e -> abrirVentana(tecnico.class, tecnico::new));
+        btncerrar.addActionListener(e -> {
+            dispose();
+            new Login().setVisible(true);
+        });
+    }
+
+    /** Abre la ventana interna; si ya estaba abierta, solo la trae al frente. */
+    private <T extends javax.swing.JInternalFrame> void abrirVentana(Class<T> tipo, java.util.function.Supplier<T> creador) {
+        for (javax.swing.JInternalFrame f : menu.getAllFrames()) {
+            if (tipo.isInstance(f)) {
+                mostrarAlFrente(f);
+                return;
+            }
+        }
+
+        T ventana = creador.get();
+        ventana.addInternalFrameListener(new javax.swing.event.InternalFrameAdapter() {
+            @Override
+            public void internalFrameClosed(javax.swing.event.InternalFrameEvent e) {
+                actualizarContadores();   // por si se guardó o cambió algo
+            }
+        });
+        menu.add(ventana, javax.swing.JLayeredPane.PALETTE_LAYER);
+        ventana.setLocation(
+                Math.max(0, (menu.getWidth() - ventana.getWidth()) / 2),
+                Math.max(0, (menu.getHeight() - ventana.getHeight()) / 2));
+        mostrarAlFrente(ventana);
+    }
+
+    private void mostrarAlFrente(javax.swing.JInternalFrame f) {
+        f.setVisible(true);
+        f.toFront();
+        try {
+            f.setIcon(false);
+            f.setSelected(true);
+        } catch (java.beans.PropertyVetoException ex) {
+            logger.log(java.util.logging.Level.WARNING, "No se pudo activar la ventana", ex);
+        }
+    }
+
+    /** Lee de la base de datos cuántos incidentes hay en cada estado. */
+    private void actualizarContadores() {
+        try {
+            java.util.Map<String, Integer> c = new dao.IncidenteDAO().contarPorEstado();
+            jLabel2.setText("Incidentes abiertos: " + c.getOrDefault("Abierto", 0));
+            jLabel3.setText("En atención: " + c.getOrDefault("En atención", 0));
+            jLabel4.setText("Escalados: " + c.getOrDefault("Escalado", 0));
+            jLabel5.setText("Resueltos: " + c.getOrDefault("Resuelto", 0));
+            jPanel3.revalidate();   // recalcula el ancho de los letreros con el texto nuevo
+        } catch (java.sql.SQLException ex) {
+            logger.log(java.util.logging.Level.WARNING, "No se pudieron cargar los contadores", ex);
+        }
+    }
+
+    // ===================== fin de lo agregado para MesaTI =====================
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -75,14 +145,12 @@ public class Menu extends javax.swing.JFrame {
 
         btnregistrar.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         btnregistrar.setText("REGISTRAR INCIDENTE");
-        btnregistrar.addActionListener(this::btnregistrarActionPerformed);
 
         btnreportes.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         btnreportes.setText("REPORTES");
 
         btnincidentes.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         btnincidentes.setText("VER INCIDENTES");
-        btnincidentes.addActionListener(this::btnincidentesActionPerformed);
 
         btnusuarios.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         btnusuarios.setText("USUARIOS");
@@ -206,19 +274,6 @@ public class Menu extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void btnregistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnregistrarActionPerformed
-        Incidente.incidente ventana = new Incidente.incidente();
-    menu.add(ventana);
-    ventana.setVisible(true);
-    }//GEN-LAST:event_btnregistrarActionPerformed
-
-    private void btnincidentesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnincidentesActionPerformed
-       Ver_Inci.verInci ventana = new Ver_Inci.verInci();
-       menu.add(ventana);
-       ventana.setSize(600,400);
-       ventana.setVisible(true);
-    }//GEN-LAST:event_btnincidentesActionPerformed
 
     /**
      * @param args the command line arguments
