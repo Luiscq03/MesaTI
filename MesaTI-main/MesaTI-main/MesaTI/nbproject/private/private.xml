@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/C:/Users/User/OneDrive/Documentos/NetBeansProjects/MesaTI-main/MesaTI-main/MesaTI/src/Login.java</file>
+            <file>file:/C:/Users/User/OneDrive/Documentos/NetBeansProjects/MesaTI-main/MesaTI-main/MesaTI/src/Menu.java</file>
+            <file>file:/C:/Users/User/OneDrive/Documentos/NetBeansProjects/MesaTI-main/MesaTI-main/MesaTI/src/Incidente/incidente.java</file>
+            <file>file:/C:/Users/User/OneDrive/Documentos/NetBeansProjects/MesaTI-main/MesaTI-main/MesaTI/src/Ver_Inci/verInci.java</file>
+            <file>file:/C:/Users/User/OneDrive/Documentos/NetBeansProjects/MesaTI-main/MesaTI-main/MesaTI/src/Usuario/usuario.java</file>
+            <file>file:/C:/Users/User/OneDrive/Documentos/NetBeansProjects/MesaTI-main/MesaTI-main/MesaTI/src/Tecnicos/tecnico.java</file>
+            <file>file:/C:/Users/User/OneDrive/Documentos/NetBeansProjects/MesaTI-main/MesaTI-main/MesaTI/src/Reporte/reporte.java</file>
+            <file>file:/C:/Users/User/OneDrive/Documentos/NetBeansProjects/MesaTI-main/MesaTI-main/MesaTI/src/conexion/ConexionBD.java</file>
+            <file>file:/C:/Users/User/OneDrive/Documentos/NetBeansProjects/MesaTI-main/MesaTI-main/MesaTI/src/dao/IncidenteDAO.java</file>
+            <file>file:/C:/Users/User/OneDrive/Documentos/NetBeansProjects/MesaTI-main/MesaTI-main/MesaTI/src/dao/ReporteDAO.java</file>
+            <file>file:/C:/Users/User/OneDrive/Documentos/NetBeansProjects/MesaTI-main/MesaTI-main/MesaTI/src/dao/TecnicoDAO.java</file>
+            <file>file:/C:/Users/User/OneDrive/Documentos/NetBeansProjects/MesaTI-main/MesaTI-main/MesaTI/src/dao/UsuarioDAO.java</file>
+            <file>file:/C:/Users/User/OneDrive/Documentos/NetBeansProjects/MesaTI-main/MesaTI-main/MesaTI/src/modelo/IncidenteModelo.java</file>
+            <file>file:/C:/Users/User/OneDrive/Documentos/NetBeansProjects/MesaTI-main/MesaTI-main/MesaTI/src/modelo/TecnicoModelo.java</file>
+            <file>file:/C:/Users/User/OneDrive/Documentos/NetBeansProjects/MesaTI-main/MesaTI-main/MesaTI/src/modelo/UsuarioModelo.java</file>
+            <file>file:/C:/Users/User/OneDrive/Documentos/NetBeansProjects/MesaTI-main/MesaTI-main/MesaTI/src/util/Ui.java</file>
+        </group>
+    </open-files>
+</project-private>
